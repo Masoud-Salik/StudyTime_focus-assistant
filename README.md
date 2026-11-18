@@ -1,73 +1,59 @@
-# Welcome to your Lovable project
+# StudyTime
 
-## Project info
+**Make your study time count.**
 
-**URL**: https://lovable.dev/projects/858b5c5a-9d58-439b-96fd-899c9efbb243
+StudyTime is a student productivity platform built to help learners turn good intentions into consistent progress. It brings study planning, focused work sessions, and motivation tools together in one place—so students can spend less time organizing and more time learning.
 
-## How can I edit this code?
+🌐 **Explore StudyTime:** [thestudytime.lovable.app](https://thestudytime.lovable.app)
 
-There are several ways of editing your application.
+---
 
-**Use Lovable**
+## Why StudyTime?
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/858b5c5a-9d58-439b-96fd-899c9efbb243) and start prompting.
+Studying isn't just about putting in more hours. It's about using those hours well.
 
-Changes made via Lovable will be committed automatically to this repo.
+Many students struggle to stay organized, protect their focus, and keep going when progress feels slow. StudyTime is designed around that everyday challenge: make it easier to decide what to work on, focus on the task, and see your effort add up.
 
-**Use your preferred IDE**
+## What you can do
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- **Plan your work** — keep study tasks organized and know what deserves your attention.
+- **Focus with Pomodoro** — work in dedicated sessions with breaks built into your routine.
+- **Track your progress** — use XP and progress feedback to make consistency more visible.
+- **Get AI-powered support** — access an AI study assistant as part of your learning workflow.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+*Features may evolve as the project develops.*
 
-Follow these steps:
+## Our vision
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
+We believe useful learning tools should be accessible, practical, and built around real student needs—not just impressive-looking dashboards.
+
+StudyTime is an ongoing project shaped by the experience of students who are learning, experimenting, and building better ways to study. The ambition is simple: help more learners build sustainable study habits and make meaningful progress toward their goals.
+
+## Built with
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+
+## Run locally
+
+To run the project on your computer:
+
+```bash
 git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+cd <YOUR_PROJECT_DIRECTORY>
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+You'll need [Node.js](https://nodejs.org/) and npm installed. Replace the placeholders with your repository's Git URL and local folder name.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Contributing and feedback
 
-**Use GitHub Codespaces**
+Have an idea, spotted an issue, or want to share feedback? Open an issue in this repository. Thoughtful feedback helps make StudyTime more useful for students.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+---
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/858b5c5a-9d58-439b-96fd-899c9efbb243) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+**Study smarter. Stay consistent. Keep growing.** 🚀
