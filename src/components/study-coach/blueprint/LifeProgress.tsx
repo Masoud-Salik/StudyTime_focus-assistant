@@ -7,10 +7,10 @@ export function LifeProgress({ progress, streak }: { progress: StudyProgress; st
   const goalPct = Math.min(100, Math.round((progress.todayMinutes / Math.max(1, progress.dailyGoalMinutes)) * 100));
 
   return (
-    <div className="rounded-2xl border border-border bg-card/60 backdrop-blur p-3 space-y-2 shadow-sm">
+    <div className="study-glass rounded-xl p-3 space-y-2 lg:p-5">
       {/* Level + XP + streak */}
       <div className="flex items-center gap-3">
-        <div className="relative h-10 w-10 rounded-full bg-gradient-to-br from-primary to-emerald-600 flex items-center justify-center shadow-md shrink-0">
+        <div className="relative h-10 w-10 rounded-full bg-primary flex items-center justify-center shadow-md shrink-0">
           <span className="text-sm font-black text-primary-foreground">{progress.level}</span>
           <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[8px] font-bold px-1.5 py-px rounded-full bg-background border border-border text-foreground/70 uppercase tracking-wide">LVL</span>
         </div>
@@ -23,7 +23,7 @@ export function LifeProgress({ progress, streak }: { progress: StudyProgress; st
           </div>
           <div className="h-1.5 bg-muted rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-primary to-emerald-400 rounded-full transition-all duration-700"
+              className="h-full bg-primary rounded-full transition-all duration-700"
               style={{ width: `${xpPct}%` }}
             />
           </div>
@@ -35,9 +35,9 @@ export function LifeProgress({ progress, streak }: { progress: StudyProgress; st
             <div className="h-full bg-primary rounded-full transition-all duration-700" style={{ width: `${goalPct}%` }} />
           </div>
         </div>
-        <div className="flex flex-col items-center px-1.5 py-1 rounded-lg bg-orange-500/10 border border-orange-500/30 shrink-0">
-          <Flame className="h-4 w-4 text-orange-500" />
-          <span className="text-[11px] font-black text-orange-500 leading-none mt-0.5">{streak}</span>
+        <div className="flex flex-col items-center px-1.5 py-1 rounded-lg bg-warning/10 border border-warning/30 shrink-0">
+          <Flame className="h-4 w-4 text-warning" />
+          <span className="text-xs font-black text-warning leading-none mt-0.5">{streak}</span>
         </div>
       </div>
 

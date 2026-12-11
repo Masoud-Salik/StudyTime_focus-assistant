@@ -36,6 +36,7 @@ import {
 } from "@/components/study-coach/PlanDurationSelector";
 import { FocusCockpit } from "@/components/study-coach/focus/FocusCockpit";
 import { CalmStudyBackground } from "@/components/study-coach/CalmStudyBackground";
+import { StudyAtmosphereSwitcher } from "@/components/study-coach/StudyAtmosphereSwitcher";
 import { StudyPath } from "@/components/study-coach/blueprint/StudyPath";
 import { LifeProgress } from "@/components/study-coach/blueprint/LifeProgress";
 import { WeekRibbon } from "@/components/study-coach/blueprint/WeekRibbon";
@@ -1430,9 +1431,9 @@ export default function StudyCoach() {
   return (
     <div className="relative isolate min-h-[100dvh] overflow-x-hidden bg-background pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-6">
       {studyMode !== "stats" && <CalmStudyBackground mode={studyMode === "plan" ? "blueprint" : "focus"} />}
-      <div className="relative mx-auto flex min-h-[calc(100dvh-80px)] w-full min-w-0 max-w-6xl flex-col px-3 py-3 sm:px-4 sm:py-4 lg:px-8">
+      <div className="relative mx-auto flex min-h-[calc(100dvh-80px)] w-full min-w-0 max-w-[1440px] flex-col px-3 py-3 sm:px-4 sm:py-4 lg:px-10 lg:py-6">
         {/* Header */}
-        <div className="mb-2.5 flex items-center justify-between gap-3">
+        <div className="mb-2.5 flex items-center justify-between gap-3 lg:study-glass lg:mb-5 lg:rounded-xl lg:px-4 lg:py-3">
           <div className="min-w-0">
             <div className="truncate text-base font-bold leading-tight text-foreground">
               {format(new Date(), "EEEE")}
@@ -1451,6 +1452,7 @@ export default function StudyCoach() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
+            {studyMode !== "stats" && <StudyAtmosphereSwitcher />}
             <div
               aria-label="Study music"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card"
@@ -1480,7 +1482,7 @@ export default function StudyCoach() {
             <div
               role="tablist"
               aria-label="Study Coach sections"
-              className="grid w-full max-w-sm grid-cols-3 gap-0.5 rounded-lg bg-muted p-0.5"
+              className="study-glass grid w-full max-w-md grid-cols-3 gap-1 rounded-xl p-1"
             >
               {[
                 {
@@ -1553,7 +1555,7 @@ export default function StudyCoach() {
 
         {/* Focus Mode */}
         {!activeTask && studyMode === "timer" && (
-          <div className="flex min-h-0 flex-1 flex-col justify-center">
+          <div className="flex min-h-0 flex-1 flex-col justify-center lg:py-3">
             <FocusCockpit
               userId={userId}
               streak={streak}
@@ -1635,18 +1637,20 @@ export default function StudyCoach() {
         {/* Blueprint Mode */}
         {!activeTask &&
           studyMode === "plan" && (
-            <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col">
-              <div className="flex min-h-0 flex-1 flex-col">
+            <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-5">
+              <div className="flex min-h-0 flex-1 flex-col lg:contents">
                 {/* Progress */}
                 {!isGuest && (
-                  <LifeProgress
-                    progress={progress}
-                    streak={streak}
-                  />
+                  <div className="lg:col-start-1 lg:row-start-1">
+                    <LifeProgress
+                      progress={progress}
+                      streak={streak}
+                    />
+                  </div>
                 )}
 
                 {/* Week Ribbon */}
-                <div className="mt-3 shrink-0">
+                <div className="study-glass mt-3 shrink-0 rounded-xl p-1.5 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:p-2">
                   <WeekRibbon
                     selectedDate={selectedDate}
                     onSelect={setSelectedDate}
@@ -1656,7 +1660,7 @@ export default function StudyCoach() {
 
                 {/* Selected Day Header */}
                 {dayTasks.length > 0 && (
-                  <div className="mt-3 mb-1 flex items-center justify-between gap-3">
+                  <div className="study-glass mb-1 mt-3 flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 lg:col-start-2 lg:row-start-1 lg:m-0 lg:px-5 lg:py-4">
                     <div className="min-w-0">
                       <div className="truncate text-sm font-bold text-foreground">
                         {isToday
@@ -1706,7 +1710,10 @@ export default function StudyCoach() {
                 )}
 
                 {/* Study Path / Empty States */}
-                <div className="flex min-h-0 flex-1 flex-col py-2">
+                <div className={cn(
+                  "blueprint-path-panel flex min-h-0 flex-1 flex-col py-2 lg:col-start-2",
+                  dayTasks.length > 0 ? "lg:row-start-2 lg:row-span-2" : "lg:row-start-1 lg:row-span-3",
+                )}>
                   {dayTasks.length > 0 ? (
                     <StudyPath
                       tasks={dayTasks}

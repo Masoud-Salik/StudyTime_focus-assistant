@@ -3,5 +3,6 @@
 - [ ] Repair chat, Settings semantics, auth completion, and first-run states
 - [ ] Apply Emerald + Signal tokens and Sora/Manrope
 - [ ] Recompose Focus, Blueprint, Chat, Library, Settings, and navigation
+  - [x] Desktop warm-glass Focus and Blueprint studios with four persistent scenic presets (Nordic Dawn default)
 - [ ] Remove verified dead frontend code and enforce the API boundary
 - [ ] Run tests, production build, and responsive journey checks

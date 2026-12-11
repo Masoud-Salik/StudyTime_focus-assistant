@@ -56,7 +56,7 @@ export function StudyPath({ tasks, onStart, onMarkDone, onSkip }: Props) {
 
   return (
     <>
-      <div className="relative w-full mx-auto overflow-hidden" style={{ height: totalHeight, maxWidth: 480 }}>
+      <div className="relative w-full mx-auto overflow-hidden" style={{ height: totalHeight, maxWidth: isMobile ? 480 : 680 }}>
         {/* Dotted path connectors */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox={`0 0 ${VB_W} ${totalHeight}`} preserveAspectRatio="none">
           <defs>

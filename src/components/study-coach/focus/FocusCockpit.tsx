@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Pause, Play, RotateCcw, Maximize2, Minimize2, Volume2, VolumeX, X } from "lucide-react";
+import { Activity, Clock3, Pause, Play, RotateCcw, Maximize2, Minimize2, Target, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useGlobalTimer } from "@/contexts/GlobalTimerContext";
 import { useSoundscape, SOUNDSCAPES, SoundscapeId } from "@/hooks/useSoundscape";
@@ -7,6 +7,7 @@ import { useDistractionTracker } from "@/hooks/useDistractionTracker";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { useToast } from "@/hooks/use-toast";
 import { CalmStudyBackground } from "../CalmStudyBackground";
+import { StudyAtmosphereSwitcher } from "../StudyAtmosphereSwitcher";
 import { FocusRing } from "./FocusRing";
 import { PreFlight, Energy } from "./PreFlight";
 import { BreathingPrimer } from "./BreathingPrimer";
@@ -213,20 +214,27 @@ export function FocusCockpit({
   // Active session
   return (
     <div className={cn(
-      "relative w-full max-w-full overflow-x-hidden flex flex-col items-center gap-3 py-3 px-1 transition-all",
-      theater && "fixed isolate inset-0 z-50 bg-background pt-8 overflow-y-auto"
+      "relative w-full max-w-full overflow-x-hidden flex flex-col items-center gap-3 py-3 px-1 transition-all lg:mx-auto lg:max-w-6xl lg:grid lg:grid-cols-[minmax(180px,1fr)_auto_minmax(180px,1fr)] lg:items-center lg:gap-x-8 lg:gap-y-4 lg:px-6",
+      theater && "fixed isolate inset-0 z-50 max-w-none bg-background pt-16 overflow-y-auto"
     )}>
       {theater && <CalmStudyBackground mode="focus" />}
+      {theater && (
+        <div className="fixed left-4 top-4 z-50">
+          <StudyAtmosphereSwitcher />
+        </div>
+      )}
 
       {!theater && (
-        <FocusStatsStrip
-          streak={streak}
-          todayMinutes={todayMinutes + Math.round(elapsed / 60)}
-          goalMinutes={dailyGoalMinutes}
-          level={level}
-          xpInLevel={xpInLevel}
-          xpForLevel={xpForLevel}
-        />
+        <div className="w-full lg:col-span-3 lg:row-start-1">
+          <FocusStatsStrip
+            streak={streak}
+            todayMinutes={todayMinutes + Math.round(elapsed / 60)}
+            goalMinutes={dailyGoalMinutes}
+            level={level}
+            xpInLevel={xpInLevel}
+            xpForLevel={xpForLevel}
+          />
+        </div>
       )}
 
       {/* Theater mode exit (mobile-friendly) */}
@@ -240,6 +248,47 @@ export function FocusCockpit({
         </button>
       )}
 
+      {!debriefShown && (
+        <>
+          <aside className="study-glass hidden w-full max-w-56 rounded-xl p-4 lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:gap-4">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <Target className="h-3.5 w-3.5 text-primary" /> Current intention
+              </div>
+              <p className="mt-2 text-sm font-semibold leading-snug text-foreground">{isBreak ? "Restore your attention" : intent || "Deep work"}</p>
+            </div>
+            <div className="border-t border-border/70 pt-3">
+              <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+                <span className={cn("h-2 w-2 rounded-full", isRunning ? "bg-primary" : "bg-warning")} />
+                {isBreak ? "On a smart break" : isRunning ? "Focus in progress" : "Session paused"}
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">One outcome. One block. Everything else can wait.</p>
+            </div>
+          </aside>
+
+          <aside className="study-glass hidden w-full max-w-56 rounded-xl p-4 lg:col-start-3 lg:row-start-2 lg:block lg:justify-self-end">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <Activity className="h-3.5 w-3.5 text-primary" /> Session signals
+            </div>
+            <dl className="mt-3 space-y-3 text-xs">
+              <div className="flex items-center justify-between gap-3">
+                <dt className="inline-flex items-center gap-1.5 text-muted-foreground"><Clock3 className="h-3.5 w-3.5" /> Finish</dt>
+                <dd className="font-semibold tabular-nums text-foreground">{finishText ?? "—"}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-muted-foreground">Completed</dt>
+                <dd className="font-semibold tabular-nums text-foreground">{Math.round(progress * 100)}%</dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-muted-foreground">Distractions</dt>
+                <dd className="font-semibold tabular-nums text-foreground">{distractions}</dd>
+              </div>
+            </dl>
+          </aside>
+        </>
+      )}
+
+      <div className="flex justify-center lg:col-start-2 lg:row-start-2">
       <FocusRing
         size={theater ? 380 : 300}
         progress={progress}
@@ -272,10 +321,11 @@ export function FocusCockpit({
           </button>
         ) : null}
       </FocusRing>
+      </div>
 
       {/* Secondary controls */}
       {!debriefShown && (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 lg:col-span-3 lg:row-start-3 lg:justify-center">
           <button
             onClick={handleReset}
             className="h-9 w-9 rounded-full flex items-center justify-center bg-card border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors tap-effect"
@@ -357,24 +407,28 @@ export function FocusCockpit({
       )}
 
       {debriefShown && (
-        <SessionDebrief
-          elapsedSeconds={elapsed}
-          plannedSeconds={total}
-          distractions={distractions}
-          intent={intent}
-          onContinue={handleDebriefContinue}
-          onBreak={handleDebriefBreak}
-          onEnd={handleDebriefEnd}
-        />
+        <div className="w-full lg:col-span-3">
+          <SessionDebrief
+            elapsedSeconds={elapsed}
+            plannedSeconds={total}
+            distractions={distractions}
+            intent={intent}
+            onContinue={handleDebriefContinue}
+            onBreak={handleDebriefBreak}
+            onEnd={handleDebriefEnd}
+          />
+        </div>
       )}
 
       {/* Smart break card during break */}
       {isBreak && !debriefShown && (
-        <SmartBreakCard intent={intent} />
+        <div className="w-full lg:col-span-3">
+          <SmartBreakCard intent={intent} />
+        </div>
       )}
 
       {!debriefShown && isRunning && !isBreak && distractions === 0 && (
-        <p className="hidden sm:block text-[11px] text-muted-foreground italic max-w-[260px] text-center animate-fade-in">
+        <p className="hidden sm:block text-xs text-muted-foreground italic max-w-[260px] text-center animate-fade-in lg:col-span-3 lg:max-w-none">
           🌱 Deep work is being deposited.
         </p>
       )}

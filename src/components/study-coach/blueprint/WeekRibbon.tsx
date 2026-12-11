@@ -30,10 +30,10 @@ export function WeekRibbon({ selectedDate, onSelect, perDay }: Props) {
             key={ds}
             onClick={() => { navigator.vibrate?.(10); onSelect(ds); }}
             className={cn(
-              "flex-1 min-w-[38px] flex flex-col items-center py-1.5 rounded-lg border transition-all tap-effect",
+              "flex-1 min-w-[38px] min-h-14 flex flex-col items-center justify-center py-1.5 rounded-lg border transition-all tap-effect",
               isSelected ? "bg-primary text-primary-foreground border-primary shadow"
                 : isToday ? "bg-primary/10 border-primary/40 text-foreground"
-                : "bg-card border-border text-muted-foreground",
+                : "bg-background/60 border-border text-muted-foreground",
               isFuture && !isSelected && "opacity-50",
             )}
           >
