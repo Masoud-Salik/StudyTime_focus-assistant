@@ -16,7 +16,7 @@ export function WeekRibbon({ selectedDate, onSelect, perDay }: Props) {
   const map = new Map(perDay.map((d) => [d.date, d]));
 
   return (
-    <div className="flex gap-1 overflow-x-auto py-1 -mx-1 px-1 scrollbar-none">
+    <div className="-mx-1 flex w-full min-w-0 max-w-full snap-x gap-1 overflow-x-auto px-1 py-1 scrollbar-none">
       {days.map((d) => {
         const ds = format(d, "yyyy-MM-dd");
         const isToday = isSameDay(d, today);
@@ -30,7 +30,7 @@ export function WeekRibbon({ selectedDate, onSelect, perDay }: Props) {
             key={ds}
             onClick={() => { navigator.vibrate?.(10); onSelect(ds); }}
             className={cn(
-              "flex-1 min-w-[38px] min-h-14 flex flex-col items-center justify-center py-1.5 rounded-lg border transition-all tap-effect",
+              "min-h-14 min-w-11 flex-1 snap-start flex flex-col items-center justify-center py-1.5 rounded-lg border transition-all tap-effect",
               isSelected ? "bg-primary text-primary-foreground border-primary shadow"
                 : isToday ? "bg-primary/10 border-primary/40 text-foreground"
                 : "bg-background/60 border-border text-muted-foreground",

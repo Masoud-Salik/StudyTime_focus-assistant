@@ -241,7 +241,7 @@ export function FocusCockpit({
       {theater && (
         <button
           onClick={() => setTheater(false)}
-          className="fixed top-4 right-4 z-50 h-10 w-10 rounded-full bg-card border border-border flex items-center justify-center shadow-lg"
+          className="study-glass fixed right-3 top-3 z-50 flex h-11 w-11 items-center justify-center rounded-full tap-effect"
           aria-label="Exit theater"
         >
           <X className="h-4 w-4" />
@@ -250,6 +250,22 @@ export function FocusCockpit({
 
       {!debriefShown && (
         <>
+          <section className="study-glass flex w-full max-w-md items-center justify-between gap-3 rounded-xl px-3 py-2.5 lg:hidden" aria-label="Current session">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <Target className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> Intention
+              </div>
+              <p className="mt-1 truncate text-xs font-semibold text-foreground">{isBreak ? "Restore your attention" : intent || "Deep work"}</p>
+            </div>
+            <div className="shrink-0 text-right">
+              <div className="flex items-center justify-end gap-1.5 text-[11px] font-semibold text-foreground">
+                <span className={cn("h-2 w-2 rounded-full", isRunning ? "bg-primary" : "bg-warning")} />
+                {isBreak ? "On break" : isRunning ? "Focusing" : "Paused"}
+              </div>
+              <p className="mt-1 text-[10px] tabular-nums text-muted-foreground">Finishes {finishText ?? "—"}</p>
+            </div>
+          </section>
+
           <aside className="study-glass hidden w-full max-w-56 rounded-xl p-4 lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -288,7 +304,7 @@ export function FocusCockpit({
         </>
       )}
 
-      <div className="flex justify-center lg:col-start-2 lg:row-start-2">
+      <div className="study-glass flex max-w-full justify-center rounded-full p-2 lg:col-start-2 lg:row-start-2">
       <FocusRing
         size={theater ? 380 : 300}
         progress={progress}
@@ -328,7 +344,7 @@ export function FocusCockpit({
         <div className="flex items-center gap-1.5 lg:col-span-3 lg:row-start-3 lg:justify-center">
           <button
             onClick={handleReset}
-            className="h-9 w-9 rounded-full flex items-center justify-center bg-card border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors tap-effect"
+            className="study-glass flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors tap-effect hover:border-primary/40 hover:text-foreground"
             aria-label="Reset"
             title="Reset (R)"
           >
@@ -339,7 +355,7 @@ export function FocusCockpit({
           <Sheet>
             <SheetTrigger asChild>
               <button
-                className="h-9 px-3 rounded-full flex items-center gap-1.5 bg-card border border-border text-xs font-semibold hover:border-primary/40 transition-colors tap-effect"
+                className="study-glass flex h-11 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors tap-effect hover:border-primary/40"
                 aria-label="Soundscape mixer"
               >
                 <span className="text-base leading-none">
@@ -358,7 +374,7 @@ export function FocusCockpit({
                         key={s.id}
                         onClick={() => sound.start(s.id)}
                         className={cn(
-                          "py-3 rounded-xl border text-[11px] font-semibold transition-all tap-effect",
+                          "min-h-14 rounded-xl border px-2 py-3 text-[11px] font-semibold transition-all tap-effect",
                           sound.active === s.id
                             ? "bg-primary/10 border-primary"
                             : "bg-card border-border text-muted-foreground hover:border-primary/40"
@@ -397,7 +413,7 @@ export function FocusCockpit({
 
           <button
             onClick={() => setTheater((t) => !t)}
-            className="h-9 w-9 rounded-full flex items-center justify-center bg-card border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors tap-effect"
+            className="study-glass flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors tap-effect hover:border-primary/40 hover:text-foreground"
             aria-label="Theater mode"
             title="Theater (F)"
           >

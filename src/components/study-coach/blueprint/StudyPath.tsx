@@ -28,8 +28,8 @@ export function StudyPath({ tasks, onStart, onMarkDone, onSkip }: Props) {
 
   // Build node layout using PERCENTAGE x-positions so the path scales with the container.
   // On mobile this prevents horizontal overflow that used to require side-scrolling.
-  const NODE_SIZE = isMobile ? 46 : 56;
-  const ROW_H = isMobile ? 78 : 96;
+  const NODE_SIZE = 56;
+  const ROW_H = isMobile ? 84 : 96;
   const COLS = 4;
   const VB_W = 400; // viewBox width; node x uses this coordinate space
 
@@ -47,7 +47,7 @@ export function StudyPath({ tasks, onStart, onMarkDone, onSkip }: Props) {
       const xPct = ((x + NODE_SIZE / 2) / VB_W) * 100; // center %
       return { t, x, y, xPct, i };
     });
-  }, [tasks]);
+  }, [tasks, NODE_SIZE, ROW_H]);
 
   // Find active index = first non-completed
   const activeIdx = tasks.findIndex((t) => t.status !== "completed" && t.status !== "skipped");
@@ -116,7 +116,7 @@ export function StudyPath({ tasks, onStart, onMarkDone, onSkip }: Props) {
                   ring,
                   isDone && "bg-primary",
                   isSkipped && "bg-muted opacity-50",
-                  isActive && "bg-card ring-primary scale-110 shadow-primary/40",
+                  isActive && "study-glass ring-primary scale-110 shadow-primary/40",
                   isLocked && "bg-muted/60 grayscale",
                 )}
                 style={!isDone && !isSkipped && !isLocked ? { backgroundColor: `${t.color}22` } : undefined}

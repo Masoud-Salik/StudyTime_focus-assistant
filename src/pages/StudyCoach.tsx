@@ -1433,9 +1433,9 @@ export default function StudyCoach() {
       {studyMode !== "stats" && <CalmStudyBackground mode={studyMode === "plan" ? "blueprint" : "focus"} />}
       <div className="relative mx-auto flex min-h-[calc(100dvh-80px)] w-full min-w-0 max-w-[1440px] flex-col px-3 py-3 sm:px-4 sm:py-4 lg:px-10 lg:py-6">
         {/* Header */}
-        <div className="mb-2.5 flex items-center justify-between gap-3 lg:study-glass lg:mb-5 lg:rounded-xl lg:px-4 lg:py-3">
+        <div className="study-glass mb-3 flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 sm:gap-3 lg:mb-5 lg:rounded-xl lg:px-4 lg:py-3">
           <div className="min-w-0">
-            <div className="truncate text-base font-bold leading-tight text-foreground">
+            <div className="truncate text-sm font-bold leading-tight text-foreground sm:text-base">
               {format(new Date(), "EEEE")}
             </div>
 
@@ -1451,14 +1451,9 @@ export default function StudyCoach() {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {studyMode !== "stats" && <StudyAtmosphereSwitcher />}
-            <div
-              aria-label="Study music"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card"
-            >
-              <BackgroundMusicPlayer compact />
-            </div>
+            <BackgroundMusicPlayer compact />
 
             {studyMode === "plan" && (
               <button
@@ -1468,7 +1463,7 @@ export default function StudyCoach() {
                 onClick={() =>
                   setSubjectsOpen(true)
                 }
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card tap-effect transition-colors hover:border-primary/40"
+                className="study-glass flex h-11 w-11 items-center justify-center rounded-full tap-effect transition-colors hover:border-primary/40"
               >
                 <BookOpen className="h-4 w-4 text-foreground" />
               </button>
@@ -1638,7 +1633,7 @@ export default function StudyCoach() {
         {!activeTask &&
           studyMode === "plan" && (
             <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-5">
-              <div className="flex min-h-0 flex-1 flex-col lg:contents">
+              <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:contents">
                 {/* Progress */}
                 {!isGuest && (
                   <div className="lg:col-start-1 lg:row-start-1">
@@ -1650,7 +1645,7 @@ export default function StudyCoach() {
                 )}
 
                 {/* Week Ribbon */}
-                <div className="study-glass mt-3 shrink-0 rounded-xl p-1.5 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:p-2">
+                <div className="study-glass mt-3 w-full min-w-0 max-w-[calc(100vw-1.5rem)] shrink-0 overflow-hidden rounded-xl p-1.5 sm:max-w-[calc(100vw-2rem)] lg:col-start-1 lg:row-start-2 lg:mt-0 lg:max-w-none lg:p-2">
                   <WeekRibbon
                     selectedDate={selectedDate}
                     onSelect={setSelectedDate}
@@ -1698,7 +1693,7 @@ export default function StudyCoach() {
                             setAdjustOpen(true)
                           }
                           disabled={adjusting}
-                          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold tap-effect hover:border-primary/40 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background/70 px-4 text-xs font-semibold tap-effect hover:border-primary/40 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           <Sliders className="h-3 w-3" />
                           {adjusting
@@ -1711,7 +1706,7 @@ export default function StudyCoach() {
 
                 {/* Study Path / Empty States */}
                 <div className={cn(
-                  "blueprint-path-panel flex min-h-0 flex-1 flex-col py-2 lg:col-start-2",
+                  "blueprint-path-panel study-glass mt-1 flex min-h-0 min-w-0 max-w-full flex-1 flex-col rounded-2xl px-2 py-3 lg:col-start-2 lg:mt-0",
                   dayTasks.length > 0 ? "lg:row-start-2 lg:row-span-2" : "lg:row-start-1 lg:row-span-3",
                 )}>
                   {dayTasks.length > 0 ? (

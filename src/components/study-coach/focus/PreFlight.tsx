@@ -106,7 +106,7 @@ export function PreFlight({ userId, defaultMinutes, defaultSoundscape, onLaunch 
             <button
               type="button"
               onClick={() => { setMinutes(suggestion.minutes); navigator.vibrate?.(10); }}
-              className="inline-flex min-h-7 items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/20"
+              className="inline-flex min-h-11 items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/20 tap-effect"
               title={suggestion.reason}
             >
               <Sparkles className="h-3 w-3" /> {suggestion.minutes}m
@@ -167,7 +167,7 @@ export function PreFlight({ userId, defaultMinutes, defaultSoundscape, onLaunch 
         </div>
       </section>
 
-      <div className="flex items-center gap-2 lg:col-span-12 lg:mx-auto lg:mt-1 lg:w-full lg:max-w-xl">
+      <div className="study-glass sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 flex items-center gap-2 rounded-2xl p-2 lg:static lg:col-span-12 lg:mx-auto lg:mt-1 lg:w-full lg:max-w-xl lg:p-0">
         <label className="study-glass flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold">
           <input
             type="checkbox"

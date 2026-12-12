@@ -10,16 +10,19 @@ export function BackgroundMusicPlayer({ compact = true }: { compact?: boolean })
   if (compact) {
     return (
       <Button
+        type="button"
         variant="outline"
-        size="sm" 
+        size="icon"
         onClick={toggle}
+        aria-label={playing ? "Pause study music" : "Play study music"}
+        title={playing ? "Pause study music" : "Play study music"}
         className={cn(
-          "gap-1 transition-colors h-7 px-2 text-xs",
+          "study-glass h-11 w-11 gap-1 rounded-full p-0 text-foreground transition-colors tap-effect",
           playing && "border-primary/40 bg-primary/10 text-primary"
         )}
       >
-        <Music className="h-3.5 w-3.5" />
-        {playing ? <Pause className="h-2.5 w-2.5" /> : <Play className="h-2.5 w-2.5" />}
+        <Music className="h-4 w-4" aria-hidden="true" />
+        {playing ? <Pause className="h-3 w-3" aria-hidden="true" /> : <Play className="h-3 w-3" aria-hidden="true" />}
       </Button>
     );
   }
