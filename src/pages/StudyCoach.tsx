@@ -1429,7 +1429,7 @@ export default function StudyCoach() {
   }
 
   return (
-    <div className="relative isolate min-h-[100dvh] overflow-x-hidden bg-background pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-6">
+    <div className="relative isolate min-h-[100dvh] w-full min-w-0 max-w-[100vw] overflow-x-hidden bg-background pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-6">
       {studyMode !== "stats" && <CalmStudyBackground mode={studyMode === "plan" ? "blueprint" : "focus"} />}
       <div className="relative mx-auto flex min-h-[calc(100dvh-80px)] w-full min-w-0 max-w-[1440px] flex-col px-3 py-3 sm:px-4 sm:py-4 lg:px-10 lg:py-6">
         {/* Header */}

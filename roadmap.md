@@ -4,5 +4,6 @@
 - [ ] Apply Emerald + Signal tokens and Sora/Manrope
 - [ ] Recompose Focus, Blueprint, Chat, Library, Settings, and navigation
   - [x] Desktop warm-glass Focus and Blueprint studios with four persistent scenic presets (Nordic Dawn default)
+  - [x] Mobile warm-glass Focus and Blueprint with a thumb-friendly mood sheet and 44px controls
 - [ ] Remove verified dead frontend code and enforce the API boundary
 - [ ] Run tests, production build, and responsive journey checks
