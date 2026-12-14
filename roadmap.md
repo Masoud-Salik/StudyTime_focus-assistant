@@ -7,3 +7,8 @@
   - [x] Mobile warm-glass Focus and Blueprint with a thumb-friendly mood sheet and 44px controls
 - [ ] Remove verified dead frontend code and enforce the API boundary
 - [ ] Run tests, production build, and responsive journey checks
+
+# Brand and public presence
+- [x] Keep StudyTime; refresh shared mark and app icons
+- [x] Update public and in-app brand wording; search and sharing metadata
+- [ ] Verify refreshed brand surfaces and share assets

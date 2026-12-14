@@ -8,7 +8,7 @@ import {
   ArrowRight, ChevronDown, Zap, BookOpen, Target, Globe
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import appLogo from "@/assets/app-logo.png";
+const appLogo = "/brand-mark.svg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -23,47 +23,41 @@ const features = [
     icon: Timer,
     title: "Focus Timer",
     desc: "Pomodoro-style deep work sessions with ambient sounds and streaks.",
-    color: "from-emerald-500 to-teal-500",
   },
   {
     icon: Brain,
     title: "AI Study Tutor",
-    desc: "Chat with NEXUS — your personal AI that knows your goals and progress.",
-    color: "from-violet-500 to-purple-500",
+    desc: "Ask for explanations, study suggestions, and help with a difficult topic.",
   },
   {
     icon: Target,
     title: "Smart Planner",
     desc: "AI-generated daily study plans that adapt when you're tired or motivated.",
-    color: "from-blue-500 to-cyan-500",
   },
   {
     icon: Trophy,
     title: "Leaderboard & XP",
     desc: "Earn XP, climb tiers, and compete with students worldwide.",
-    color: "from-amber-500 to-orange-500",
   },
   {
     icon: BarChart3,
     title: "Study Analytics",
     desc: "Heatmaps, streak calendars, and subject breakdowns to track growth.",
-    color: "from-pink-500 to-rose-500",
   },
   {
     icon: BookOpen,
-    title: "Subject Manager",
-    desc: "Organize subjects with icons, colors, and weekly targets.",
-    color: "from-indigo-500 to-blue-500",
+    title: "Study Library",
+    desc: "Keep your learning materials together and follow their processing status.",
   },
 ];
 
 const techStack = [
-  "React 18", "TypeScript", "Tailwind CSS", "Supabase",
-  "Edge Functions", "AI / LLM", "PWA", "Framer Motion",
+  "One clear intention", "Manageable sessions", "Materials in one place",
+  "Helpful explanations", "Visible progress", "Room to pause",
 ];
 
 export default function Landing() {
-  usePageMeta({ title: "StudyTime — AI Study Companion", description: "AI-powered study companion for focused learning." });
+  usePageMeta({ title: "Make room for learning", description: "AI-powered study companion for focused learning." });
   const navigate = useNavigate();
   const [checking, setChecking] = useState(true);
 
@@ -89,7 +83,7 @@ export default function Landing() {
         <motion.div initial="hidden" animate="visible" className="relative z-10 max-w-3xl mx-auto space-y-8">
           <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-sm font-medium text-primary">
             <Sparkles className="h-4 w-4" />
-            Open-source AI study platform
+            Your space for focused learning
           </motion.div>
 
           <motion.div variants={fadeUp} custom={0.5} className="flex justify-center">
@@ -97,22 +91,22 @@ export default function Landing() {
           </motion.div>
 
           <motion.h1 variants={fadeUp} custom={1} className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1]">
-            Study smarter with{" "}
-            <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">
-              AI
+            Make room for{" "}
+            <span className="bg-gradient-to-r from-primary to-primary bg-clip-text text-transparent">
+              learning
             </span>
           </motion.h1>
 
           <motion.p variants={fadeUp} custom={2} className="text-lg sm:text-xl text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Focus timers, smart study plans, an AI tutor, and a global leaderboard — all in one app built for students who want results.
+            Find your rhythm with calm focus sessions, clear study plans, a home for your learning materials, and AI support when you need it.
           </motion.p>
 
           <motion.div variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" className="gap-2 text-base px-8 py-6 rounded-xl shadow-lg shadow-primary/25" onClick={() => navigate("/chat")}>
-              Get Started <ArrowRight className="h-5 w-5" />
+              Ask the AI <ArrowRight className="h-5 w-5" />
             </Button>
             <Button size="lg" variant="outline" className="gap-2 text-base px-8 py-6 rounded-xl" onClick={() => navigate("/")}>
-              Try Demo
+              Try Focus
             </Button>
           </motion.div>
         </motion.div>
@@ -137,9 +131,9 @@ export default function Landing() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16 space-y-4"
           >
-            <h2 className="text-3xl sm:text-4xl font-bold">Everything you need to excel</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold">A calmer way to move forward</h2>
             <p className="text-muted-foreground text-lg max-w-lg mx-auto">
-              Built with the same technologies used by top tech companies.
+              Choose a task, settle into a session, and see what you actually studied.
             </p>
           </motion.div>
 
@@ -153,8 +147,8 @@ export default function Landing() {
                 transition={{ delay: i * 0.08, duration: 0.5 }}
                 className="group relative rounded-2xl border border-border/60 bg-card p-6 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5"
               >
-                <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${f.color} mb-4`}>
-                  <f.icon className="h-6 w-6 text-white" />
+                <div className="mb-4 inline-flex rounded-xl bg-primary/10 p-3">
+                  <f.icon className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2">{f.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
@@ -174,9 +168,9 @@ export default function Landing() {
             transition={{ duration: 0.6 }}
             className="space-y-4"
           >
-            <h2 className="text-2xl sm:text-3xl font-bold">Built with modern technology</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold">A routine you can return to</h2>
             <p className="text-muted-foreground max-w-md mx-auto">
-              Production-grade architecture using industry-standard tools.
+              Build a study rhythm around your attention, not around pressure.
             </p>
           </motion.div>
 
@@ -211,12 +205,12 @@ export default function Landing() {
           <div className="inline-flex p-4 rounded-2xl bg-primary/10">
             <Zap className="h-8 w-8 text-primary" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold">Start studying smarter today</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold">Your next session starts here</h2>
           <p className="text-muted-foreground">
-            Join students who use AI to stay focused, track progress, and achieve their goals.
+            Start small. Choose one thing to learn, set your timer, and make space for it.
           </p>
           <Button size="lg" className="gap-2 text-base px-8 py-6 rounded-xl shadow-lg shadow-primary/25" onClick={() => navigate("/chat")}>
-            Get Started — It's Free <ArrowRight className="h-5 w-5" />
+            Open StudyTime <ArrowRight className="h-5 w-5" />
           </Button>
         </motion.div>
       </section>

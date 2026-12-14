@@ -1,11 +1,11 @@
 {
   "name": "StudyTime",
   "short_name": "StudyTime",
-  "description": "AI-powered study companion for focused learning and progress tracking",
+  "description": "Focus sessions, clear plans, and AI study support.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#16a34a",
+  "background_color": "#F7F9F7",
+  "theme_color": "#119B61",
   "orientation": "portrait-primary",
   "icons": [
     {

@@ -30,13 +30,13 @@ export default defineConfig(({ mode }) => ({
     mcpPlugin(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.ico", "icon-192.png", "icon-512.png"],
+      includeAssets: ["favicon.svg", "brand-mark.svg", "icon-192.png", "icon-512.png"],
       manifest: {
         name: "StudyTime",
         short_name: "StudyTime",
-        description: "AI-powered study companion for focused learning and progress tracking",
-        theme_color: "#16a34a",
-        background_color: "#0a0a0a",
+        description: "Focus sessions, clear plans, and AI study support.",
+        theme_color: "#119B61",
+        background_color: "#F7F9F7",
         display: "standalone",
         orientation: "portrait-primary",
         start_url: "/",

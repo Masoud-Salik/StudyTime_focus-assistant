@@ -44,6 +44,10 @@ const values = [
 export function AboutSection() {
   return (
     <div className="space-y-6 py-2">
+      <div className="flex items-center gap-3">
+        <img src="/brand-mark.svg" alt="" width={48} height={48} />
+        <div><h1 className="text-xl font-bold text-foreground">StudyTime</h1><p className="text-sm text-muted-foreground">Make room for learning.</p></div>
+      </div>
       {/* Team Photo */}
       <div className="rounded-2xl overflow-hidden shadow-lg">
         <img
@@ -62,8 +66,7 @@ export function AboutSection() {
             <h3 className="text-sm font-semibold text-foreground">Our Mission</h3>
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            To empower every student with AI-driven tools that make studying more effective, 
-            consistent, and rewarding — turning ambition into achievement, one session at a time.
+            We help students make room for learning with focused sessions, manageable plans, and useful AI support. Progress starts with one clear next step.
           </p>
         </CardContent>
       </Card>

@@ -183,8 +183,8 @@ function GuestBanner({ isGuest }: { isGuest: boolean }) {
 
 export default function StudyCoach() {
   usePageMeta({
-    title: "Study Coach",
-    description: "AI-powered study planning",
+    title: "Focus & Blueprint",
+    description: "Calm focus sessions, clear daily plans, and your study progress.",
   });
 
   const { toast } = useToast();

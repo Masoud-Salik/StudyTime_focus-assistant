@@ -36,6 +36,7 @@ function WelcomeScreenComponent({ userName, onSuggestion }: WelcomeScreenProps) 
           Ask me!
         </h1>
 
+        <p className="text-sm text-muted-foreground">Bring a question, a tricky concept, or your next study step.</p>
         {/* 3 horizontal suggestion rows */}
         <div className="flex flex-col gap-2.5 w-full">
           {suggestions.map((s, i) => (

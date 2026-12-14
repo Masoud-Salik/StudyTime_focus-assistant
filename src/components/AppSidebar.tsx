@@ -29,7 +29,11 @@ export function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarContent className="shadow-none">
         <SidebarGroup>
-          <SidebarGroupLabel>Menu</SidebarGroupLabel>
+          <div className="mb-4 flex items-center gap-3 px-2 py-3 group-data-[collapsible=icon]:px-0">
+            <img src="/brand-mark.svg" alt="" width={36} height={36} className="shrink-0 rounded-lg" />
+            <div className="group-data-[collapsible=icon]:hidden"><p className="text-sm font-bold text-foreground">StudyTime</p><p className="text-xs text-muted-foreground">Make room for learning.</p></div>
+          </div>
+          <SidebarGroupLabel>Your workspace</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {allItems.map((item) =>

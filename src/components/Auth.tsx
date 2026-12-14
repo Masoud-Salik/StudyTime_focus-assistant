@@ -200,8 +200,8 @@ export const Auth = () => {
   }[mode];
 
   const descByMode = {
-    login: "Sign in to continue your journey",
-    signup: "Start your AI Life Coach experience",
+    login: "Welcome back to your study space.",
+    signup: "Create your account to save study plans, materials, and progress.",
     forgot: "Enter your email — we'll send a 6-digit code",
     "verify-otp": `Enter the 6-digit code we sent to ${email}`,
     "set-password": "Choose a new password for your account",
