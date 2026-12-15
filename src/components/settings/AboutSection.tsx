@@ -1,4 +1,4 @@
-import { Heart, Rocket, Brain, Globe, Lightbulb, Target, Linkedin, Mail } from "lucide-react";
+import { Brain, Globe, Lightbulb, Target, Linkedin, Mail } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import teamPhoto from "@/assets/team-photo.jpeg";
 
@@ -27,12 +27,12 @@ const values = [
   {
     icon: Brain,
     title: "AI-Powered Learning",
-    description: "Intelligent study plans that adapt to your pace, strengths, and goals.",
+    description: "Study guidance and plans shaped around your pace, strengths, and goals.",
   },
   {
     icon: Target,
     title: "Purpose-Driven Focus",
-    description: "Every feature is designed to maximize deep work and minimize distractions.",
+    description: "Calm sessions and clear next steps help you return to what matters.",
   },
   {
     icon: Globe,
@@ -127,18 +127,8 @@ export function AboutSection() {
 
       {/* Footer */}
       <div className="text-center space-y-2 pt-2">
-        <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-          <span>Powered by</span>
-          <span className="font-medium text-foreground">React</span>
-          <span>·</span>
-          <span className="font-medium text-foreground">Lovable Cloud</span>
-          <span>·</span>
-          <span className="font-medium text-foreground">AI</span>
-          <Rocket className="h-3 w-3 text-primary" />
-        </div>
-        <p className="text-xs text-muted-foreground flex items-center justify-center gap-1">
-          Made with <Heart className="h-3 w-3 text-red-500 fill-red-500" /> by young minds
-        </p>
+        <p className="text-xs font-medium text-foreground">Focus sessions · Clear plans · Learning materials</p>
+        <p className="text-xs text-muted-foreground">Built with care for learners everywhere.</p>
       </div>
     </div>
   );

@@ -114,7 +114,7 @@ export default function PromptStudioTab() {
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <Label>Name</Label>
-                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. NEXUS v2 — Strict tutor" />
+                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. StudyTime AI v2 — Strict tutor" />
               </div>
               <div>
                 <Label>Persona</Label>

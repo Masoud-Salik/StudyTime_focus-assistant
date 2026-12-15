@@ -11,7 +11,7 @@ import QueueTab from "@/components/ai-training/QueueTab";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function AITraining() {
-  usePageMeta({ title: "AI Training Console", description: "Train, tune, and ground the NEXUS AI." });
+  usePageMeta({ title: "AI Training Console", description: "Train, tune, and ground StudyTime AI." });
   const isAdmin = useIsAdmin();
   const navigate = useNavigate();
 
@@ -40,7 +40,7 @@ export default function AITraining() {
             <div>
               <h1 className="text-2xl md:text-3xl font-bold tracking-tight">AI Training Console</h1>
               <p className="text-sm text-muted-foreground">
-                Ground NEXUS in your knowledge, tune its persona, curate gold answers.
+                Ground StudyTime AI in your knowledge, tune its persona, curate gold answers.
               </p>
             </div>
           </div>

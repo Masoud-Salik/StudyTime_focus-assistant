@@ -99,8 +99,8 @@ export const Onboarding = ({ userId, onComplete }: OnboardingProps) => {
       }
 
       toast({
-        title: "Welcome aboard!",
-        description: "Your journey begins now! 🚀",
+        title: "Your study space is ready!",
+        description: "Make room for learning, one clear step at a time.",
       });
 
       onComplete();
@@ -138,11 +138,11 @@ export const Onboarding = ({ userId, onComplete }: OnboardingProps) => {
   const screens = [
     // Welcome Screen
     <div key="welcome" className="flex flex-col items-center justify-center min-h-[400px] text-center space-y-6">
-      <Sparkles className="h-16 w-16 text-primary" />
+      <img src="/brand-mark.svg" alt="" width={72} height={72} className="h-[72px] w-[72px] rounded-2xl shadow-lg" />
       <div className="space-y-2">
-        <h1 className="text-4xl font-bold">Welcome to StudyTime!</h1>
+        <h1 className="text-4xl font-bold">Welcome to StudyTime</h1>
         <p className="text-muted-foreground text-lg">
-          Let's set up your profile and goals to get started on your journey
+          Let's shape a study space around your goals and your pace.
         </p>
       </div>
       <div className="flex flex-col gap-3">

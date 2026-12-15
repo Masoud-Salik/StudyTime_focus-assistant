@@ -74,7 +74,7 @@ export function AIProviderBanner() {
     );
   }
 
-  // Connected but NEXUS still default → invitation banner (dismissible)
+  // Connected but StudyTime AI is still the default → invitation banner (dismissible)
   if (dismissed) return null;
 
   return (

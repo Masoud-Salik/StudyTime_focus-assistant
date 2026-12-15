@@ -1,4 +1,4 @@
-# Nexus Life Coach - Robots Configuration
+# StudyTime - Search crawler configuration
 User-agent: Googlebot
 Allow: /
 

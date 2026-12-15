@@ -57,7 +57,7 @@ const techStack = [
 ];
 
 export default function Landing() {
-  usePageMeta({ title: "Make room for learning", description: "AI-powered study companion for focused learning." });
+  usePageMeta({ title: "Make room for learning", description: "Make room for learning with calm focus sessions, clear study plans, learning materials, and AI support." });
   const navigate = useNavigate();
   const [checking, setChecking] = useState(true);
 

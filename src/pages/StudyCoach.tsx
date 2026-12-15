@@ -172,7 +172,7 @@ function GuestBanner({ isGuest }: { isGuest: boolean }) {
   return (
     <Link
       to="/chat"
-      className="mb-3 flex w-full items-center gap-3 rounded-lg border border-primary/20 bg-primary/10 px-3 py-2 transition-opacity hover:bg-primary/15 tap-effect"
+      className="study-glass mb-3 flex w-full items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:border-primary/40 tap-effect"
     >
       <Sparkles className="h-4 w-4 shrink-0 text-primary" />
       <span className="text-sm font-medium text-foreground">Demo Mode</span>

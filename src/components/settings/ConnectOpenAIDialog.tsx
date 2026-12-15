@@ -84,8 +84,8 @@ export function ConnectOpenAIDialog({ open, onOpenChange, onConnected }: Props) 
           <div className="flex items-start gap-2 p-3 rounded-lg bg-muted/50 border border-border/50">
             <ShieldCheck className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
             <p className="text-[11px] text-muted-foreground leading-relaxed">
-              Stored encrypted (AES-GCM). Only used to power your chats. NEXUS stays your default
-              unless you switch it on.
+              Stored encrypted (AES-GCM) and used only for your chats. StudyTime AI stays your
+              default unless you choose to switch.
             </p>
           </div>
         </div>

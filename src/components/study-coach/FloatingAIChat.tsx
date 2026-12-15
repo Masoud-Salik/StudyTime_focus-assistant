@@ -159,8 +159,8 @@ export function FloatingAIChat({
             {/* Mini header */}
             <div className="flex items-center justify-between px-3 py-2 border-b border-border/30">
               <div className="flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs font-bold text-foreground">NEXUS</span>
+                <img src="/brand-mark.svg" alt="" width={20} height={20} className="h-5 w-5 rounded-md" />
+                <span className="text-xs font-bold text-foreground">StudyTime AI</span>
                 {isLoading && <span className="text-[10px] text-muted-foreground animate-pulse">thinking...</span>}
               </div>
               <button onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-foreground p-0.5">

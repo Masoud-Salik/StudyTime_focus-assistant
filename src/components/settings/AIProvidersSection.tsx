@@ -64,7 +64,7 @@ export function AIProvidersSection() {
   };
 
   const handleDisconnect = async () => {
-    if (!confirm("Disconnect your ChatGPT? StudyTime will go back to using NEXUS.")) return;
+    if (!confirm("Disconnect your ChatGPT? StudyTime will go back to using StudyTime AI.")) return;
     setUpdating(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
@@ -74,7 +74,7 @@ export function AIProvidersSection() {
       });
       if (!res.ok) throw new Error("Disconnect failed");
       setProvider(null);
-      toast({ title: "Disconnected", description: "Back to NEXUS default." });
+      toast({ title: "Disconnected", description: "StudyTime AI is your default again." });
     } catch (e: any) {
       toast({ title: "Error", description: e.message, variant: "destructive" });
     } finally {
@@ -101,7 +101,7 @@ export function AIProvidersSection() {
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-foreground">Connect your ChatGPT</p>
               <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                Use your own OpenAI account as an option. NEXUS stays your default.
+                Use your own OpenAI account as an option. StudyTime AI stays your default.
               </p>
             </div>
           </div>
@@ -152,7 +152,7 @@ export function AIProvidersSection() {
       <div className="flex items-center justify-between gap-3 py-1">
         <div className="min-w-0">
           <p className="text-sm text-foreground">Use as my default AI</p>
-          <p className="text-[11px] text-muted-foreground">Replaces NEXUS for chats</p>
+          <p className="text-[11px] text-muted-foreground">Replaces StudyTime AI for chats</p>
         </div>
         <Switch
           checked={provider.is_default}

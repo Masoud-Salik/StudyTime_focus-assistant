@@ -179,7 +179,7 @@ export default function KnowledgeTab() {
                 </Button>
               </div>
             ))}
-            {!docs.length && <p className="text-sm text-muted-foreground text-center py-8">No docs yet — add one to ground NEXUS.</p>}
+            {!docs.length && <p className="text-sm text-muted-foreground text-center py-8">No documents yet — add one to ground StudyTime AI.</p>}
           </CardContent>
         </Card>
       </div>

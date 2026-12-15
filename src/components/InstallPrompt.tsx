@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { X, Download, Smartphone, Share, Plus } from "lucide-react";
+import { X, Download, Share, Plus } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -94,11 +94,9 @@ export function InstallPrompt() {
       <div className="fixed bottom-20 left-4 right-4 md:bottom-6 md:left-auto md:right-6 md:max-w-sm z-50 animate-slide-up safe-area-mb">
         <div className="bg-card border border-border rounded-xl shadow-lg p-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-              <Smartphone className="h-5 w-5 text-primary" />
-            </div>
+            <img src="/brand-mark.svg" alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-lg" />
             <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-foreground text-sm">Install Nexus App</h3>
+              <h3 className="font-semibold text-foreground text-sm">Install StudyTime</h3>
               <p className="text-xs text-muted-foreground mt-1">
                 Get the full app experience with offline support
               </p>
@@ -152,11 +150,9 @@ export function InstallPrompt() {
     <div className="fixed bottom-20 left-4 right-4 md:bottom-6 md:left-auto md:right-6 md:max-w-sm z-50 animate-slide-up safe-area-mb">
       <div className="bg-card border border-border rounded-xl shadow-lg p-4">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-            <Smartphone className="h-5 w-5 text-primary" />
-          </div>
+          <img src="/brand-mark.svg" alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-lg" />
           <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-foreground text-sm">Install Nexus App</h3>
+            <h3 className="font-semibold text-foreground text-sm">Install StudyTime</h3>
             <p className="text-xs text-muted-foreground mt-0.5">
               Works offline • Faster loading • Home screen access
             </p>

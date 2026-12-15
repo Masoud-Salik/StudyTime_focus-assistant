@@ -157,7 +157,11 @@ const Settings = () => {
 
   const handleShare = async () => {
     try {
-      await navigator.share({ title: "StudyTime", text: "Check out StudyTime!", url: window.location.origin });
+      await navigator.share({
+        title: "StudyTime — Make room for learning",
+        text: "Make room for learning with calm focus sessions, clear study plans, and AI study support.",
+        url: window.location.origin,
+      });
     } catch {
       await navigator.clipboard.writeText(window.location.origin);
       toast({ title: "Link copied!" });

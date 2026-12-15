@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => ({
       manifest: {
         name: "StudyTime",
         short_name: "StudyTime",
-        description: "Focus sessions, clear plans, and AI study support.",
+        description: "Make room for learning with focus sessions, clear plans, and AI study support.",
         theme_color: "#119B61",
         background_color: "#F7F9F7",
         display: "standalone",

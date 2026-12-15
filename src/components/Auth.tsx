@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Eye, EyeOff, Mail, Lock, User, Sparkles, CheckCircle2, XCircle, Loader2, KeyRound } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, User, CheckCircle2, XCircle, Loader2, KeyRound } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 
 // Zod schemas for secure input validation
@@ -133,7 +133,7 @@ export const Auth = () => {
         
         toast({ 
           title: "Account created!", 
-          description: "Welcome aboard! Let's get started."
+          description: "Welcome to StudyTime. Let's make room for learning."
         });
       } else if (mode === "forgot") {
         // Send a 6-digit OTP by email (recovery OTP — signs the user in on verify
@@ -192,11 +192,11 @@ export const Auth = () => {
   };
 
   const titleByMode = {
-    login: "Welcome Back",
-    signup: "Create Account",
-    forgot: "Reset Password",
-    "verify-otp": "Enter Code",
-    "set-password": "New Password",
+    login: "Welcome back",
+    signup: "Create your account",
+    forgot: "Reset password",
+    "verify-otp": "Enter your code",
+    "set-password": "Choose a new password",
   }[mode];
 
   const descByMode = {
@@ -213,13 +213,13 @@ export const Auth = () => {
       
       <Card className="w-full max-w-md relative backdrop-blur-sm border-primary/10 shadow-2xl">
         <CardHeader className="text-center space-y-4">
-          <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-            {mode === "verify-otp" ? (
+          {mode === "login" || mode === "signup" ? (
+            <img src="/brand-mark.svg" alt="" width={64} height={64} className="mx-auto h-16 w-16 rounded-2xl shadow-lg" />
+          ) : (
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
               <KeyRound className="h-8 w-8 text-primary" />
-            ) : (
-              <Sparkles className="h-8 w-8 text-primary animate-pulse" />
-            )}
-          </div>
+            </div>
+          )}
           <div>
             <CardTitle className="text-2xl font-bold">
               {titleByMode}
